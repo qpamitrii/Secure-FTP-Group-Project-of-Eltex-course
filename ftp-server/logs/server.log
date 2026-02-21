@@ -1,0 +1,42 @@
+[2026-02-08 17:10:14] [LOGIN_SUCCESS] [Client #1] Login successful as 'admin'
+[2026-02-08 17:11:09] [DOWNLOAD] 200 OK. Ready
+[2026-02-08 17:12:12] [LOGIN_SUCCESS] [Client #1] Login successful as 'admin'
+[2026-02-08 17:12:20] [DOWNLOAD] 200 OK. Ready
+[2026-02-08 21:01:42] [SERVER_ERROR] Bind failed
+[2026-02-08 21:04:39] [LOGIN_SUCCESS] [Client #1] Login successful as 'admin'
+[2026-02-08 21:05:07] [DOWNLOAD] 200 OK. Ready
+[2026-02-08 21:05:10] [UPLOAD] 200 ready to upload
+[2026-02-08 21:05:10] [UPLOAD] Client #1 uploaded 'secret.txt' -> /home/afanasev/secure-ftp/ftp-server/src/tmp/admin/secret.txt
+[2026-02-08 21:23:28] [LOGIN_SUCCESS] [Client #1] Login successful as 'admin'
+[2026-02-10 22:23:15] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-10 22:23:24] [DOWNLOAD] 200 OK. Ready
+[2026-02-10 22:23:34] [DOWNLOAD] [Security Alert] Client #1 - user1 tried path traversal: ../
+[2026-02-10 22:25:03] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-10 22:25:07] [DOWNLOAD] 200 OK. Ready
+[2026-02-10 22:25:26] [DOWNLOAD] [Security Alert] Client #1 - user1 tried path traversal: ../file.txt
+[2026-02-10 23:33:41] [UPLOAD] 403 access denied: upload permission required
+[2026-02-10 23:34:13] [DOWNLOAD] 200 OK. Ready
+[2026-02-10 23:37:27] [LOGIN_SUCCESS] [Client #1] Login successful as 'admin'
+[2026-02-10 23:39:00] [UPLOAD] 200 ready to upload
+[2026-02-10 23:39:01] [UPLOAD] File too large
+[2026-02-10 23:41:27] [UPLOAD] 200 ready to upload
+[2026-02-10 23:41:27] [UPLOAD] File too large
+[2026-02-10 23:43:02] [UPLOAD] 200 ready to upload
+[2026-02-10 23:43:02] [UPLOAD] Client #1 uploaded 'bigfile.txt' -> /mnt/d/Документы/secure-ftp/ftp-server/src/tmp/admin/bigfile.txt
+[2026-02-10 23:47:22] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-10 23:47:50] [DOWNLOAD] 200 OK. Ready
+[2026-02-10 23:53:49] [LOGIN_SUCCESS] [Client #2] Login successful as 'user1'
+[2026-02-10 23:53:54] [DOWNLOAD] 200 OK. Ready
+[2026-02-11 00:06:57] [DOWNLOAD] 200 OK. Ready
+[2026-02-11 00:16:02] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-11 00:16:06] [DOWNLOAD] 200 OK. Ready
+[2026-02-11 00:17:58] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-11 00:18:01] [DOWNLOAD] 200 OK. Ready
+[2026-02-11 00:21:35] [SERVER_ERROR] Bind failed
+[2026-02-11 00:24:58] [SERVER_ERROR] Bind failed
+[2026-02-11 00:41:31] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-11 00:41:36] [DOWNLOAD] 200 OK. Ready
+[2026-02-11 01:18:32] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-11 01:18:55] [LOGIN_FAIL] [Client #2] Connection limit exceeded to 'user1'
+[2026-02-11 01:20:34] [LOGIN_SUCCESS] [Client #1] Login successful as 'user1'
+[2026-02-11 01:20:43] [LOGIN_FAIL] [Client #2] Connection limit exceeded to 'user1'

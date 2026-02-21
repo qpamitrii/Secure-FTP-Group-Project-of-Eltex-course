@@ -1,0 +1,82 @@
+make
+./server
+list
+make clean
+
+
+На втором терминале:
+nc 127.0.0.1 8080
+AUTH user1 123
+GET data.txt -> Должен разрешить.
+GET ../admin/secret.txt
+PUT file.txt -> Должен запретить (у него права только r).
+LIST
+GET bigfile.txt
+
+(проверка watch -n 1 ls -lh client/bigfile.txt)
+
+Проверка лимита:
+3 терминала с nc. Если авторизоваться везде как user1. Третьему должно отказать (так как лимит 2).
+
+Админ:
+nc 127.0.0.1 8080
+AUTH admin pass
+GET secret.txt
+GET ../user1/data.txt
+PUT f.txt
+PUT bigfile.txt
+GET bigfile.txt
+LIST
+
+
+легче убить сразу процесс через      ctrl+c 
+
+
+
+admin:pass:admin:rw:tmp/admin:*:0:0:0
+user1:123:user:r:tmp/user1:*.txt:0:0:2 
+
+
+Заливка в гит:
+1) отдельная папка
+git clone https://study-git.eltex-co.ru/2026-january/secure-ftp.git
+git clone -b prod https://study-git.eltex-co.ru/2026-january/secure-ftp.git
+cd secure-ftp
+git branch
+git checkout -b prod   - создание своей ветки или заход в существующую
+git status
+git add .
+git status
+git commit -m "Add server_handler, VFS and auth"
+git fetch - скачать изменения из удал репозитория
+                git pull == git fetch + git merge
+git pull origin TLS_and_protocol_implementation_3347 --no-rebase                    объединить с репозиторием
+!!!!найти конфликты вручную
+git push origin TLS_and_protocol_implementation_3347      - origin - это ссылка на репозиторий (т.е. адрес, который я указал при клонировании)
+
+Последний шаг: Merge Request
+Зайди в GitLab.
+Там появится плашка "You pushed to feature/server-implementation".
+Нажми "Create Merge Request".
+Проверь изменения и нажми кнопку создания.
+
+
+cd РЕПОЗИТОРИЙ\ SecureFTP, cd secure-ftp
+обновления локального репозитория данными из удаленного:
+git fetch origin         Обновить информацию о всех ветках
+git reset --hard origin/TLS_and_protocol_implementation_3347
+
+git pull origin main     или    git pull origin TLS_and_protocol_implementation_3347
+
+git pull origin TLS_and_protocol_implementation_3347 --no-rebase
+Флаг -X theirs как раз означает «в случае конфликта принимать их (входящие) изменения»
+git checkout --theirs .
+
+
+Пароль админа pass, пароль юзера 123.
+admin:NWKwfznxkRoB9Lv+t3z97UehR4v8ksRn/CzhoanEq31CmKYuqsIt63qqLMrRK4UC:admin:rw:src/tmp/admin:*:0:0:0
+user1:FCeTohRbRkLnSABZ+lNP1g54F+2KrtgsVo6E4NQwv+aqnIwUuqann+tZZn9dXvAT:user:r:src/tmp/user1:*.txt:0:0:1
+
+
+Проверка где ошибка 
+valgrind ./client
